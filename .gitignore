@@ -1,0 +1,8 @@
+__pycache__/
+main/static/vendor/
+android/app/src/main/assets/static/
+android/app/src/main/jniLibs/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

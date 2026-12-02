@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-lichess</title>
+<link rel="stylesheet" href="/static/vendor/chessground.base.css">
+<link rel="stylesheet" href="/static/vendor/chessground.brown.css">
+<link rel="stylesheet" href="/static/vendor/chessground.cburnett.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<section id="setup" class="card center" hidden>
+  <h1>local-lichess</h1>
+  <p>Choose how to host the game</p>
+  <form id="setup-form">
+    <input id="setup-password" type="password" minlength="8" maxlength="63" placeholder="Wi-Fi password (for Tether)" autocomplete="new-password" required>
+    <div class="btn-row">
+      <button id="setup-local" class="btn" type="button">Local host</button>
+      <button id="setup-tether" class="btn primary" type="submit">Tether</button>
+    </div>
+  </form>
+  <p class="hint">Local host: play on the Wi-Fi this computer is already connected to.<br>Tether: create the local-lichess network with this password.</p>
+  <p id="setup-error" class="error" hidden></p>
+</section>
+
+<section id="setup-done" class="card center" hidden>
+  <h1>Ready to play</h1>
+  <p id="done-text"></p>
+  <div id="done-urls"></div>
+  <button id="done-continue" class="btn primary">Continue</button>
+</section>
+
+<section id="wait" class="card center" hidden>
+  <h1>local-lichess</h1>
+  <p>The host is setting up the network</p>
+</section>
+
+<main id="game" class="layout" hidden>
+  <div class="board-col">
+    <div id="strip-top" class="strip"></div>
+    <div id="board"></div>
+    <div id="strip-bottom" class="strip"></div>
+  </div>
+
+  <div id="evalbar" class="evalbar" hidden>
+    <div id="evalfill" class="evalfill"></div>
+    <span id="evallabel" class="evallabel"></span>
+  </div>
+
+  <aside class="side">
+    <div id="status" class="status"></div>
+    <div id="moves" class="moves"></div>
+    <div id="analysis" class="analysis" hidden>
+      <div id="lines" class="lines"></div>
+      <div id="graph" class="graph" hidden></div>
+      <button id="analyse-start" class="btn small">Computer analysis</button>
+    </div>
+    <div class="nav">
+      <button class="nav-btn" id="nav-first" title="First move">&laquo;</button>
+      <button class="nav-btn" id="nav-prev" title="Previous move">&lsaquo;</button>
+      <button class="nav-btn" id="nav-next" title="Next move">&rsaquo;</button>
+      <button class="nav-btn" id="nav-last" title="Last move">&raquo;</button>
+    </div>
+    <div id="drawbox" class="drawbox" hidden>
+      <span id="drawtext"></span>
+      <span class="drawbtns">
+        <button id="draw-yes" class="btn small primary">Accept</button>
+        <button id="draw-no" class="btn small">Decline</button>
+      </span>
+    </div>
+    <div id="takebackbox" class="drawbox" hidden>
+      <span id="takebacktext"></span>
+      <span class="drawbtns">
+        <button id="takeback-yes" class="btn small primary">Accept</button>
+        <button id="takeback-no" class="btn small">Decline</button>
+      </span>
+    </div>
+    <div class="actions">
+      <button id="btn-draw" class="btn small">Draw</button>
+      <button id="btn-takeback" class="btn small">Takeback</button>
+      <button id="btn-resign" class="btn small">Resign</button>
+      <button id="btn-clear-pre" class="btn small" hidden>Clear premoves</button>
+    </div>
+  </aside>
+
+  <div class="start-row">
+    <button id="start" class="btn primary big">Start</button>
+  </div>
+
+  <div class="picks">
+    <button class="pick" data-color="black" title="Play black"><img src="/static/vendor/pieces/bK.svg" alt="Black king"></button>
+    <button class="pick" data-color="white" title="Play white"><img src="/static/vendor/pieces/wK.svg" alt="White king"></button>
+    <button class="pick selected" data-color="random" title="Random color">
+      <span class="half">
+        <img class="half-black" src="/static/vendor/pieces/bK.svg" alt="">
+        <img class="half-white" src="/static/vendor/pieces/wK.svg" alt="">
+      </span>
+    </button>
+  </div>
+</main>
+
+<div id="challenge" class="overlay" hidden>
+  <div class="dialog">
+    <h2>local-lichess wants to challenge you</h2>
+    <div class="dialog-btns">
+      <button id="challenge-cancel" class="btn">Cancel</button>
+      <button id="challenge-continue" class="btn primary">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div id="gameover" class="overlay" hidden>
+  <div class="dialog">
+    <h2 id="gameover-text"></h2>
+    <div class="dialog-btns">
+      <button id="gameover-new" class="btn primary">New game</button>
+      <button id="gameover-close" class="btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="promo" class="overlay" hidden>
+  <div id="promo-choices" class="promo"></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
